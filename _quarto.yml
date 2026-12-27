@@ -1,0 +1,60 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - publications.qmd
+    - talks.qmd
+    - mentorship.qmd
+  resources:
+    - assets/img/
+    - googleb6bb899ad6e3e708.html
+    - robots.txt
+
+website:
+  title: "Ritajit Majumdar"
+  description: "Ritajit Majumdar is a Research Scientist on the Quantum Algorithm Engineering Team at IBM Quantum, working on quantum error mitigation and correction, near-term quantum algorithms, and combinatorial optimization on quantum computers."
+  site-url: https://ritajitmajumdar1.github.io/
+  favicon: assets/img/favicon.svg
+  image: assets/img/profile.jpg
+  open-graph: true
+  twitter-card: true
+  navbar:
+    left:
+      - href: index.qmd#about
+        text: About
+      - href: publications.qmd
+        text: Publications
+      - href: talks.qmd
+        text: Talks
+      - href: mentorship.qmd
+        text: Mentorship
+      - href: https://ritajitmajumdar1.github.io/Teaching/
+        text: "Teaching ↗"
+    right:
+      - text: Scholar
+        href: https://scholar.google.com/citations?user=ikohpY4AAAAJ&hl=en&oi=ao
+      - icon: linkedin
+        href: https://www.linkedin.com/in/ritajit-majumdar-59683442/
+        aria-label: LinkedIn
+      - icon: github
+        href: https://github.com/ritajitmajumdar1
+        aria-label: GitHub
+  page-footer:
+    left: "© 2026 Ritajit Majumdar · Research Scientist, Quantum Algorithm Engineering Team, IBM Quantum"
+    right: |
+      <span class="footer-email">majumdar.ritajit [at] gmail.com</span>
+      <img class="footer-visits" src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fritajitmajumdar1.github.io%2F&label=visits&icon=eye-fill&color=%23777777&style=flat" alt="Visit counter">
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/light.scss]
+      dark: [cosmo, styles/dark.scss]
+    css: styles/site.css
+    include-in-header: _includes/head.html
+    canonical-url: true
+    toc: false
+    anchor-sections: false
+    smooth-scroll: true
+    link-external-newwindow: true

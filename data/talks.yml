@@ -1,0 +1,90 @@
+# Talks and tutorials. Newest first.
+#   kind:    invited | tutorial
+#   keynote: true to show a "Keynote" pill
+#   venue_link: optional link for the venue name (first part of `venue`)
+#   video:   optional recording link ("Watch →")
+#   year:    used by the year filter
+#   recent:  true = also shown on the home page
+
+tutorials:
+  - title: Hybrid quantum–classical and quantum-centric supercomputing workflows for combinatorial optimization and quantum simulation
+    venue: R. Majumdar, N. Bronn, S. Raghunathan · HiPC 2026
+    year: 2026
+  - title: "Finding the sweet spot: balancing error mitigation and circuit simplification for efficient quantum computing"
+    venue: R. Majumdar, K. Shah, A. Eddins, N. Earnest-Noble · IEEE Quantum Week 2026
+    year: 2026
+  - title: Operator backpropagation in large scale quantum-classical environments
+    venue: R. Majumdar, D. Pal, I. Sitdikov, N. Earnest-Noble · IEEE Quantum Week 2025
+    year: 2025
+  - title: Algorithms and use-cases for chemistry using quantum-centric supercomputing
+    venue: R. Majumdar, A. Ray · Supercomputing India 2025
+    year: 2025
+  - title: Solving combinatorial optimization on a quantum computer
+    venue: R. Majumdar, D. Bhoumik, A. Chakrabarti · IEEE International Conference on VLSI Design 2024
+    year: 2024
+
+invited:
+  - title: Quantum Computers Need AI… More Than AI Needs Quantum Computers
+    venue: IDEA 2026 · Jio University
+    date: Dec 2026
+    year: 2026
+    keynote: true
+    recent: true
+  - title: "Sample, Don't Optimize: Quantum Computing's New Playbook for Molecular Electronic Structure"
+    venue: In-House Symposium 2026 · Department of Chemistry, IIT Bombay
+    date: Aug 2026
+    year: 2026
+    recent: true
+  - title: Diagonalization Beyond Exact Simulation on a Quantum Computer
+    venue: CQST-FDP-2026 · Centre for Quantum Science and Technology, Siksha 'O' Anusandhan University
+    date: Aug 2026
+    year: 2026
+    video: https://www.youtube.com/watch?v=YxCddowjbzs
+    recent: true
+  - title: "Making Quantum Computing Practical: Reducing Noise and Overhead"
+    venue: QuCS Lecture 77 · Quantum Computer Systems Lecture Series
+    date: Jul 2026
+    year: 2026
+    video: https://www.youtube.com/watch?v=KKZ6evym9Gs
+    recent: true
+  - title: "Two-Day Lecture Series: Variational Algorithms, Noise in Quantum Hardware, Error Mitigation, and Sample-Based Quantum Diagonalization"
+    venue: QM2C · SRM University, AP
+    venue_link: https://www.srmap.edu.in/qm2c/
+    date: Jun–Jul 2026
+    year: 2026
+  - title: "Two-Day Workshop on Quantum Computing: From Theory to Practice"
+    venue: With D. Bhoumik · Dept. of Computer Science & Engineering, Birla Institute of Technology, Mesra
+    date: Mar 2026
+    year: 2026
+  - title: From Quantum Utility to Advantage and Beyond
+    venue: Susegad Symposium on Quantum Dynamics and Thermalization · BITS Pilani, Goa Campus
+    date: Feb 2026
+    year: 2026
+  - title: Scaling Circuit Cutting with Operator Backpropagation
+    venue: Shaastra Fest 2026 · IIT Madras
+    date: Jan 2026
+    year: 2026
+  - title: Error Mitigation & Careers in Quantum Tech
+    venue: Qiskit Fall Fest, Day 3 · IISER Kolkata
+    date: Oct 2025
+    year: 2025
+    video: https://www.youtube.com/watch?v=93S4hP-XPh4
+  - title: Quantum Approximate Optimization Algorithm
+    venue: Qiskit Fall Fest, Day 6 · IIIT Srikakulam, RGUKT-AP
+    date: Oct 2025
+    year: 2025
+    video: https://youtu.be/zn901F9Exys?t=708
+  - title: Chemistry Beyond Exact Diagonalization
+    venue: Sungkyunkwan University, South Korea
+    date: Feb 2025
+    year: 2025
+  - title: Seminar on the Fundamentals of Quantum Computing
+    venue: Ramakrishna Mission Vivekananda Educational and Research Institute (RKMVERI)
+    date: Sep 2024
+    year: 2024
+    video: https://www.youtube.com/watch?v=bOx0stk1UCE
+  - title: Fighting Noise on Quantum Devices with Zero Noise Extrapolation
+    venue: QIQT 2023
+    date: May 2023
+    year: 2023
+    video: https://www.youtube.com/watch?v=d6sD2FbyFYk

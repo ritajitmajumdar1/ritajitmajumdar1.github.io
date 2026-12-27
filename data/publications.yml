@@ -1,0 +1,148 @@
+# Papers and patents. Newest first; the order here is the order on the site.
+#   kind:      paper | patent
+#   venue:     arXiv | Journal | Conference | US Patent | US Patent App.
+#   badge:     text next to the venue (usually the year)
+#   year:      used by the year filter
+#   highlight: optional label shown in a coloured pill; highlighted items get a tinted card
+#   selected:  true = also shown on the home page
+#   authors:   wrap your own name in ** ** to bold it
+#   links:     list of {label, url}
+
+- kind: paper
+  venue: arXiv
+  badge: "2026"
+  year: 2026
+  highlight: "Dedicated technical coverage: Quantum Zeitgeist"
+  selected: true
+  title: Max-Cut QAOA on Non-Hardware-Native Graphs via MinLA Surrogates and Configuration Recovery
+  authors: K. Bharati, N. Earnest-Noble, **R. Majumdar**
+  meta: arXiv:2611.18002 · Dedicated technical coverage by Quantum Zeitgeist
+  links:
+    - {label: link, url: "https://arxiv.org/abs/2611.18002"}
+    - {label: media, url: "https://quantumzeitgeist.com/ibm-cut-two-qubit-depth-quantum/"}
+
+- kind: paper
+  venue: arXiv
+  badge: "2026"
+  year: 2026
+  highlight: Quantum Advantage Tracker
+  selected: true
+  title: Observation of Robust and Coherent Non-Abelian Hadron Dynamics on Noisy Quantum Processors
+  authors: F. Ilčić, **R. Majumdar**, E. Mathew, M. O. Ali, N. Earnest-Noble, I. Raychowdhury
+  meta: arXiv:2602.18080 · First entry from India on the Quantum Advantage Tracker
+  links:
+    - {label: link, url: "https://arxiv.org/abs/2602.18080"}
+    - {label: tracker, url: "https://quantum-advantage-tracker.github.io/trackers/observable-estimations?instance=su2_hadron_dynamics_lsh_x_100_meson"}
+
+- kind: paper
+  venue: Journal
+  badge: "2026"
+  year: 2026
+  title: Lightweight Targeted Estimation of Layout Noise in a Quantum Computer using Quality Indicator Circuits
+  authors: S. Srivastava, **R. Majumdar**, P. V. Seshadri, A. Ray, Y. Simmhan
+  meta: Quantum Information Processing 25, 300
+  links:
+    - {label: link, url: "https://link.springer.com/article/10.1007/s11128-026-05326-7"}
+
+- kind: paper
+  venue: Journal
+  badge: "2026"
+  year: 2026
+  selected: true
+  title: Low Overhead Circuit Cutting with Operator Backpropagation
+  authors: D. Pal, **R. Majumdar**
+  meta: Quantum Information Processing 25, 274
+  links:
+    - {label: link, url: "https://link.springer.com/article/10.1007/s11128-026-05287-x"}
+
+- kind: paper
+  venue: arXiv
+  badge: "2026"
+  year: 2026
+  title: Noise-Aware Selection of Circuit Cutting Strategies under Hardware Noise Non-Uniformity
+  authors: D. Pal, **R. Majumdar**, P. V. Seshadri, A. Ray, Y. Simmhan
+  meta: arXiv:2604.24422
+  links:
+    - {label: link, url: "https://arxiv.org/abs/2604.24422"}
+
+- kind: paper
+  venue: Journal
+  journal_style: nature
+  badge: "2025"
+  year: 2025
+  selected: true
+  title: Krylov diagonalization of large many-body Hamiltonians on a quantum processor
+  authors: N. Yoshioka, M. Amico, W. Kirby, P. Jurcevic, **R. Majumdar**, et al.
+  meta: Nature Communications 16, 5014
+  links:
+    - {label: link, url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ikohpY4AAAAJ&citation_for_view=ikohpY4AAAAJ:RYcK_YlVTxYC"}
+
+- kind: paper
+  venue: Journal
+  badge: "2024"
+  year: 2024
+  title: Efficient Syndrome Decoder for Heavy Hexagonal QECC via Machine Learning
+  authors: D. Bhoumik, **R. Majumdar**, D. Madan, D. Vinayagamurthy, S. Raghunathan
+  meta: ACM Transactions on Quantum Computing 5, 1, Article 5
+  links:
+    - {label: link, url: "https://dl.acm.org/doi/10.1145/3636516"}
+
+- kind: paper
+  venue: Conference
+  badge: "2024"
+  year: 2024
+  title: Optimized QAOA Ansatz Circuit Design for Two-Body Hamiltonian Problems
+  authors: "**R. Majumdar**, D. Madan, D. Bhoumik, D. Vinayagamurthy, S. Raghunathan, et al."
+  meta: VLSID 2024, pp. 396–401
+  links:
+    - {label: link, url: "https://ieeexplore.ieee.org/document/10483344"}
+
+- kind: patent
+  venue: US Patent
+  badge: Granted · 2025
+  year: 2025
+  title: Calibrating a Quantum Error Mitigation Technique
+  authors: D. S. Wang, **R. Majumdar**, P. Rivero Ramirez
+  meta: US 12,198,013
+  links:
+    - {label: link, url: "https://patents.google.com/patent/US20250013907A1"}
+
+- kind: patent
+  venue: US Patent App.
+  badge: Filed 2024
+  year: 2024
+  title: Quantum Error Mitigation for Probability Distributions
+  authors: "**R. Majumdar**, P. Rivero Ramirez, S. Majumder, Z. K. Minev"
+  meta: US 2026/0099753 A1
+  links:
+    - {label: link, url: "https://patents.google.com/patent/US20260099753A1"}
+
+- kind: patent
+  venue: US Patent App.
+  badge: Filed 2024
+  year: 2024
+  title: Load-Adaptive Circuit Knitting in Quantum Computing Enabled Cloud Environments
+  authors: "**R. Majumdar**, A. Ray, P. V. Seshadri"
+  meta: US 2025/0384198 A1
+  links:
+    - {label: link, url: "https://patents.google.com/patent/US20250384198A1"}
+
+- kind: patent
+  venue: US Patent App.
+  badge: Filed 2024
+  year: 2024
+  title: Learning-Based Quantum Experimental Setup Selection
+  authors: "**R. Majumdar**, A. Ray, I. Sitdikov, C. Johnson"
+  meta: US 2025/0265484 A1
+  links:
+    - {label: link, url: "https://patents.google.com/patent/US20250265484A1"}
+
+- kind: patent
+  venue: US Patent App.
+  badge: Filed 2023
+  year: 2023
+  title: Sparse Noise Tomography-Based Qubit Mapping
+  authors: "**R. Majumdar**, B. Pokharel, Z. K. Minev, M. Amico"
+  meta: US 2025/0165836 A1
+  links:
+    - {label: link, url: "https://patents.google.com/patent/US20250165836A1"}

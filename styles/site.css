@@ -114,7 +114,6 @@ body.quarto-dark .pub-badge-tracker { color: #14181d; }
   .stu-wide { grid-column: span 2; }
   .stu-wide .pv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 }
-@media (min-width: 992px) { .stu-grid-home { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Two short cards stacked in one cell, sharing the row height */
 .stu-stack { display: flex; flex-direction: column; gap: 1rem; }
 .stu-stack > .stu-card { flex: 1 1 auto; }
@@ -136,8 +135,8 @@ body.quarto-dark .pub-badge-tracker { color: #14181d; }
 .pv-list { display: flex; flex-direction: column; gap: .6rem; margin: .55rem 0 .2rem; }
 .pv { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--card); transition: border-color .15s, box-shadow .15s; }
 .pv:hover, .pv:focus-within { border-color: var(--accent); box-shadow: var(--shadow); }
-.pv-fig { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: #fff; border-bottom: 1px solid var(--rule); padding: .35rem; }
-.pv-fig img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pv-fig { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #fff; border-bottom: 1px solid var(--rule); padding: .35rem; }
+.pv-fig img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .pv-body { padding: .5rem .65rem .55rem; }
 .pv-title { display: block; font-size: .88rem; line-height: 1.35; font-weight: 600; color: var(--accent); text-decoration: none; }
 .pv-title:hover { text-decoration: underline; }
@@ -157,6 +156,23 @@ body.quarto-dark .pub-badge-tracker { color: #14181d; }
 .tcard-body { padding: .75rem .9rem .9rem; }
 .tcard-title { font-family: "Lora", Georgia, serif; font-weight: 600; margin-bottom: .25rem; }
 .tcard-desc { font-size: .87rem; color: var(--ink-mid); line-height: 1.45; }
+/* Home page: recent student papers, equal-size cards */
+.swork-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0 .4rem; }
+.swork { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease; }
+.swork:hover, .swork:focus-within { transform: translateY(-2px); border-color: var(--accent); }
+.swork-img { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #fff; border-bottom: 1px solid var(--rule); padding: .4rem; }
+.swork-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.swork-body { display: flex; flex-direction: column; gap: .3rem; padding: .7rem .9rem .85rem; flex: 1; }
+.swork-who { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.swork-title { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: .98rem; line-height: 1.35; color: var(--ink) !important; text-decoration: none !important; }
+.swork-title:hover { color: var(--accent) !important; }
+.swork .pv-meta { margin-top: auto; padding-top: .2rem; }
+/* Note for prospective interns */
+.intern-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; border: 1px solid var(--rule); border-radius: 8px; padding: .75rem 1rem; margin: .6rem 0 .4rem; background: var(--card); }
+.intern-cta-text { flex: 1 1 320px; font-size: .9rem; color: var(--ink-mid); }
+.intern-cta-label { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .1rem; }
+.intern-cta-btn { flex: 0 0 auto; font-size: .88rem; font-weight: 600; padding: .35rem .8rem; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent) !important; text-decoration: none !important; white-space: nowrap; }
+.intern-cta-btn:hover { background: var(--accent); color: var(--card) !important; }
 
 /* ---------- about, awards, press ---------- */
 .edu-details { margin-top: 1rem; }

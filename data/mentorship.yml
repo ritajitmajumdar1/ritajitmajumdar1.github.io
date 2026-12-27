@@ -12,7 +12,8 @@
 #            credit:  licence/credit line for the figure, if it needs one
 #            arxiv:   optional arXiv link shown next to a published paper's venue
 #   notes:   extra lines, each {text, url}
-#   recent:  true = also shown on the home page
+#   home:    (on a work entry) true = this paper is one of the cards on the home page;
+#            pick about three, from different students
 #   wide:    true = card spans two columns, its papers side by side
 
 intro:
@@ -29,9 +30,9 @@ students:
     years: "2026"
     type: internship
     program: IBM Summer Internship
-    recent: true
     work:
       - title: Max-Cut QAOA on non-hardware-native graphs via MinLA surrogates and configuration recovery
+        home: true
         url: https://arxiv.org/abs/2611.18002
         venue: arXiv
         year: 2026
@@ -60,7 +61,6 @@ students:
     years: 2025 – 2026
     type: thesis
     program: Master's Thesis, IISc Bangalore, co-supervised with Prof. Yogesh Simmhan
-    recent: true
     wide: true
     work:
       - title: Noise-aware selection of circuit cutting strategies under hardware noise non-uniformity
@@ -69,6 +69,7 @@ students:
         year: 2026
         preview: noise-aware-cutting.png
       - title: Folding-free zero-noise extrapolation by layout-induced noise diversity
+        home: true
         url: https://arxiv.org/abs/2603.13949
         venue: arXiv
         year: 2026
@@ -95,6 +96,7 @@ students:
     program: Master's Thesis, IISc Bangalore, co-supervised with Prof. Yogesh Simmhan
     work:
       - title: Lightweight targeted estimation of layout noise in a quantum computer using quality indicator circuits
+        home: true
         url: https://link.springer.com/article/10.1007/s11128-026-05326-7
         venue: Quantum Information Processing
         year: 2026

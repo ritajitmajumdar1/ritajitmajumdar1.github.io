@@ -83,13 +83,18 @@ handwritten notes and video lectures are all on my teaching website.
 :::
 
 ::: {#mentorship .psec}
-[Guidance]{.sec-label}
+[Mentoring]{.sec-label}
 
 ## Student mentorship {#h-student-mentorship .sec-title}
+
+Recent papers by students I have mentored, from IBM summer internships and Master's theses at
+IISc Bangalore.
 
 {{< include _gen/mentorship-teaser.md >}}
 
 [All students and projects →](mentorship.qmd){.btn-text}
+
+{{< include _gen/mentorship-cta.md >}}
 :::
 
 ::: {#about .psec}

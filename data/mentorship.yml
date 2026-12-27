@@ -40,7 +40,7 @@ students:
     notes:
       - text: Independent technical media coverage by Quantum Zeitgeist
         url: https://quantumzeitgeist.com/ibm-cut-two-qubit-depth-quantum/
-      - text: Tutorial accepted at HiPC 2026
+      - text: Tutorial at HiPC 2026
         link_text: HiPC 2026
         url: https://ritajitmajumdar1.github.io/quantum-hipc2026/
 
@@ -91,7 +91,7 @@ students:
         arxiv: https://arxiv.org/abs/2510.19467
         preview: circuit-cutting-obp.png
     notes:
-      - text: Tutorial accepted at IEEE Quantum Week 2025
+      - text: Tutorial at IEEE Quantum Week 2026
 
   - name: Shikhar Srivastava
     years: 2024 – 2025

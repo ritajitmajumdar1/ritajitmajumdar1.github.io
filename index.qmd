@@ -111,12 +111,44 @@ noise-characterized, schedulable accelerators alongside classical infrastructure
 growing work in combinatorial optimization is now connecting to. During my PhD, I worked on
 higher-dimensional (qudit) systems, error correction, and circuit optimization.
 
-<details class="edu-details" open>
+<details class="edu-details">
 <summary>Education</summary>
+<div class="edu-body">
 
 {{< include _gen/education.md >}}
 
+</div>
 </details>
+
+```{=html}
+<script>
+// Smooth open/close for the Education disclosure (collapsed by default).
+document.querySelectorAll('details.edu-details').forEach(function (d) {
+  var s = d.querySelector('summary'), b = d.querySelector('.edu-body'), anim = null;
+  if (!s || !b) return;
+  s.addEventListener('click', function (e) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    var opening = anim ? !d.classList.contains('is-opening') : !d.open;
+    var from = d.open ? b.getBoundingClientRect().height : 0;
+    if (anim) anim.cancel();
+    d.open = true;
+    var to = opening ? b.scrollHeight : 0;
+    d.classList.toggle('is-opening', opening);
+    b.style.overflow = 'hidden';
+    anim = b.animate(
+      [{ height: from + 'px', opacity: opening ? Math.min(from / (to || 1), 1) : 1 },
+       { height: to + 'px', opacity: opening ? 1 : 0 }],
+      { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    anim.onfinish = function () {
+      anim = null; b.style.overflow = '';
+      d.classList.remove('is-opening');
+      if (!opening) d.open = false;
+    };
+  });
+});
+</script>
+```
 :::
 
 ::: {#awards .psec}

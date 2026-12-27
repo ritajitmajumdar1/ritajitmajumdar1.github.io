@@ -1,0 +1,11 @@
+---
+title: Student mentorship
+description: Interns and students mentored by Ritajit Majumdar at IBM Quantum and IISc Bangalore, and what came out of their work.
+---
+
+I mentor IBM summer interns on the Quantum Algorithm Engineering Team and co-supervise Master's
+theses at IISc Bangalore. Below are the students and projects, with the papers that came out of them.
+
+{{< include _gen/mentorship-intro.md >}}
+
+{{< include _gen/mentorship-all.md >}}

@@ -1,0 +1,8 @@
+---
+title: Invited talks and tutorials
+description: Invited talks, keynotes and conference tutorials by Ritajit Majumdar, with recordings where available.
+---
+
+Course lectures and teaching materials are on the [teaching website](https://ritajitmajumdar1.github.io/Teaching/).
+
+{{< include _gen/talks-all.md >}}

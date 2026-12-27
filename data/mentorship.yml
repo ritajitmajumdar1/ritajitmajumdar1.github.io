@@ -1,0 +1,92 @@
+# Students mentored. Newest first.
+#   type:    internship | thesis | project | program   (used by the filter)
+#   program: shown under the name
+#   award:   optional pill (e.g. a paper award)
+#   work:    list of {title, url}; url is the paper, if there is one
+#   notes:   extra lines, each {text, url}
+#   recent:  true = also shown on the home page
+
+intro:
+  title: For prospective interns
+  text: >-
+    Notes from two years of interviewing candidates for the Quantum Algorithm Engineering Team,
+    on the gap between theoretical knowledge and practical, hardware-aware skill that most often
+    separates applicants.
+  link_text: Want to intern with the Quantum Algorithm Engineering Team at IBM?
+  link: https://www.linkedin.com/pulse/want-intern-quantum-algorithm-engineering-team-ibm-india-majumdar-k92ec/
+
+students:
+  - name: Bharati K.
+    years: "2026"
+    type: internship
+    program: IBM Summer Internship
+    recent: true
+    work:
+      - title: Max-Cut QAOA on Non-Hardware-Native Graphs via MinLA Surrogates and Configuration Recovery
+        url: https://arxiv.org/abs/2611.18002
+    notes:
+      - text: Independent technical media coverage by Quantum Zeitgeist
+        url: https://quantumzeitgeist.com/ibm-cut-two-qubit-depth-quantum/
+
+  - name: Kavish Shah
+    years: "2026"
+    type: internship
+    program: IBM Summer Internship
+    recent: true
+    work:
+      - title: Integrating Shaded Lightcone PEC and Propagated Noise Absorption error mitigation techniques
+    notes:
+      - text: Tutorial at IEEE Quantum Week 2026
+
+  - name: Debarthi Pal
+    years: 2025 – 2026
+    type: thesis
+    program: Master's Thesis, IISc Bangalore, co-supervised with Prof. Yogesh Simmhan
+    recent: true
+    work:
+      - title: Noise-aware circuit cutting strategy selection under hardware noise non-uniformity
+        url: https://arxiv.org/abs/2604.24422
+      - title: Folding-free zero-noise extrapolation using layout-induced noise diversity
+        url: https://arxiv.org/abs/2603.13949
+
+  - name: Debarthi Pal
+    years: "2025"
+    type: internship
+    program: IBM Summer Internship
+    award: Best Paper (Runner-up)
+    work:
+      - title: Low overhead circuit cutting with operator backpropagation
+        url: https://link.springer.com/article/10.1007/s11128-026-05287-x
+    notes:
+      - text: Accepted as a tutorial at IEEE Quantum Week 2025
+
+  - name: Aryaman Manish Kolhe
+    years: "2025"
+    type: internship
+    program: IBM Summer Internship
+    work:
+      - title: Effect of error mitigation on variational algorithms
+
+  - name: Shikhar Srivastava
+    years: 2024 – 2025
+    type: thesis
+    program: Master's Thesis, IISc Bangalore, co-supervised with Prof. Yogesh Simmhan
+    work:
+      - title: Targeted estimation of layout noise using quality indicator circuits
+        url: https://link.springer.com/article/10.1007/s11128-026-05326-7
+
+  - name: QIntern 2022
+    years: "2022"
+    type: program
+    program: Mentor
+    work:
+      - title: Surface code design for asymmetric error channels
+        url: https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/qtc2.12042
+
+  - name: Srijita Nandi
+    years: "2021"
+    type: project
+    program: Project Student
+    work:
+      - title: "Amplitude damping error on QKD: effect and a probable bypass"
+        url: https://www.worldscientific.com/doi/abs/10.1142/S021773232350058X

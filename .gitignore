@@ -1,1 +1,6 @@
 .DS_Store
+/_site/
+/.quarto/
+/_gen/
+
+**/*.quarto_ipynb

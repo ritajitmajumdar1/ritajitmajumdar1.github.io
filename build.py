@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Generate the data-driven parts of the website from data/*.yml.
+
+    python build.py        # writes _gen/*.md (included by the .qmd pages)
+    quarto render          # builds _site/
+
+To add a paper, talk or student, edit the matching file in data/. You never need to
+edit HTML. The hand-written text lives in index.qmd, publications.qmd, talks.qmd and
+mentorship.qmd.
+"""
+from __future__ import annotations
+
+import html
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent
+GEN = ROOT / "_gen"
+
+
+def esc(s) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def rich(s) -> str:
+    """Escape, then turn **x** into <strong>x</strong>."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(s))
+
+
+def load(name):
+    return yaml.safe_load((ROOT / "data" / name).read_text(encoding="utf-8"))
+
+
+def raw(s: str) -> str:
+    return "```{=html}\n" + s.strip() + "\n```\n"
+
+
+def write(name: str, s: str) -> None:
+    (GEN / name).write_text(raw(s), encoding="utf-8")
+
+
+def ext(url: str, text: str, cls: str = "") -> str:
+    c = f' class="{cls}"' if cls else ""
+    return f'<a{c} href="{esc(url)}" target="_blank" rel="noopener">{text}</a>'
+
+
+def chips(group: str, options) -> str:
+    b = [f'<button class="chip active" data-group="{group}" data-value="all">All</button>']
+    b += [f'<button class="chip" data-group="{group}" data-value="{v}">{esc(lbl)}</button>' for v, lbl in options]
+    return '<div class="chips">' + "".join(b) + "</div>"
+
+
+FILTER_JS = """
+<script>
+(function () {
+  const root = document.currentScript.closest('.filterable') || document;
+  const items = Array.from(root.querySelectorAll('[data-filter-item]'));
+  const state = {};
+  root.querySelectorAll('.chip').forEach(c => state[c.dataset.group] = 'all');
+  const count = root.querySelector('.filter-count');
+  function apply() {
+    let n = 0;
+    items.forEach(it => {
+      const ok = Object.entries(state).every(([g, v]) =>
+        v === 'all' || (it.dataset[g] || '').split(' ').includes(v));
+      it.hidden = !ok; if (ok) n++;
+    });
+    root.querySelectorAll('[data-filter-section]').forEach(sec => {
+      sec.hidden = !sec.querySelector('[data-filter-item]:not([hidden])');
+    });
+    if (count) count.textContent = n + ' of ' + items.length;
+  }
+  root.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    state[b.dataset.group] = b.dataset.value;
+    root.querySelectorAll('.chip[data-group="' + b.dataset.group + '"]')
+        .forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  apply();
+})();
+</script>"""
+
+
+# ------------------------------------------------------------------ publications
+VENUE_CLASS = {"arXiv": "venue-arxiv", "Journal": "venue-ieee", "Conference": "venue-conf",
+               "US Patent": "venue-ieee", "US Patent App.": "venue-arxiv"}
+
+
+def pub_group(p) -> str:
+    if p["kind"] == "patent":
+        return "patent"
+    return "preprint" if p["venue"] == "arXiv" else "published"
+
+
+def pub_item(p) -> str:
+    vcls = "venue-nature" if p.get("journal_style") == "nature" else VENUE_CLASS.get(p["venue"], "venue-ieee")
+    hl = f'<span class="pub-badge-tracker">{esc(p["highlight"])}</span>' if p.get("highlight") else ""
+    links = " ".join(ext(l["url"], f'[{esc(l["label"])}]', "pub-link") for l in p.get("links", []))
+    cls = "pub-item pub-item-highlight" if p.get("highlight") else "pub-item"
+    return f"""
+<div class="{cls}" data-filter-item data-type="{pub_group(p)}" data-year="{p['year']}">
+  <div class="pub-venue-row"><span class="pub-venue {vcls}">{esc(p['venue'])}</span><span class="pub-badge">{esc(p['badge'])}</span>{hl}</div>
+  <div class="pub-title">{esc(p['title'])}</div>
+  <div class="pub-authors">{rich(p['authors'])}</div>
+  <div class="pub-meta">{esc(p['meta'])} {links}</div>
+</div>"""
+
+
+def build_publications(pubs) -> None:
+    sel = [p for p in pubs if p.get("selected")]
+    write("selected-pubs.md", '<div class="pub-list">' + "".join(pub_item(p) for p in sel) + "</div>")
+    years = sorted({p["year"] for p in pubs}, reverse=True)
+    filters = f"""
+<div class="filters">
+  <div class="filter-row"><span class="filter-label">Type</span>{chips('type', [('published', 'Journal & conference'), ('preprint', 'arXiv preprints'), ('patent', 'Patents')])}</div>
+  <div class="filter-row"><span class="filter-label">Year</span>{chips('year', [(str(y), str(y)) for y in years])}</div>
+  <div class="filter-count" aria-live="polite"></div>
+</div>"""
+    papers = [p for p in pubs if p["kind"] == "paper"]
+    patents = [p for p in pubs if p["kind"] == "patent"]
+    body = (f'<div class="filterable">{filters}'
+            f'<section data-filter-section><h2>Papers</h2><div class="pub-list">{"".join(pub_item(p) for p in papers)}</div></section>'
+            f'<section data-filter-section><h2>Patents</h2><div class="pub-list">{"".join(pub_item(p) for p in patents)}</div></section>'
+            f'{FILTER_JS}</div>')
+    write("publications-all.md", body)
+
+
+# ------------------------------------------------------------------ talks
+def talk_item(t, kind: str) -> str:
+    tags = [kind]
+    if t.get("keynote"):
+        tags.append("keynote")
+    if t.get("video"):
+        tags.append("video")
+    pill = '<div class="talk-type"><span class="pub-badge-tracker">Keynote</span></div>' if t.get("keynote") else ""
+    venue = esc(t["venue"])
+    if t.get("venue_link"):
+        first, _, rest = t["venue"].partition(" · ")
+        venue = ext(t["venue_link"], esc(first), "talk-link") + (f" · {esc(rest)}" if rest else "")
+    date = f'<div class="talk-date">{esc(t["date"])}</div>' if t.get("date") else f'<div class="talk-date">{t["year"]}</div>'
+    video = ext(t["video"], "Watch →", "talk-link") if t.get("video") else ""
+    return f"""
+<div class="talk-item" data-filter-item data-kind="{' '.join(tags)}" data-year="{t['year']}">
+  <div class="talk-left">{pill}<div class="talk-title">{esc(t['title'])}</div><div class="talk-venue">{venue}</div></div>
+  {date}{video}
+</div>"""
+
+
+def build_talks(talks) -> None:
+    recent = [t for t in talks["invited"] if t.get("recent")]
+    write("recent-talks.md", '<div class="talk-list">' + "".join(talk_item(t, "invited") for t in recent) + "</div>")
+    years = sorted({t["year"] for t in talks["invited"] + talks["tutorials"]}, reverse=True)
+    filters = f"""
+<div class="filters">
+  <div class="filter-row"><span class="filter-label">Show</span>{chips('kind', [('invited', 'Invited talks'), ('tutorial', 'Tutorials'), ('keynote', 'Keynotes'), ('video', 'With recording')])}</div>
+  <div class="filter-row"><span class="filter-label">Year</span>{chips('year', [(str(y), str(y)) for y in years])}</div>
+  <div class="filter-count" aria-live="polite"></div>
+</div>"""
+    body = (f'<div class="filterable">{filters}'
+            f'<section data-filter-section><h2>Invited talks</h2><div class="talk-list">{"".join(talk_item(t, "invited") for t in talks["invited"])}</div></section>'
+            f'<section data-filter-section><h2>Tutorials</h2><div class="talk-list">{"".join(talk_item(t, "tutorial") for t in talks["tutorials"])}</div></section>'
+            f'{FILTER_JS}</div>')
+    write("talks-all.md", body)
+
+
+# ------------------------------------------------------------------ mentorship
+TYPE_LABEL = {"internship": "IBM internship", "thesis": "Master's thesis", "project": "Project student", "program": "Mentoring programme"}
+
+
+def student_card(s) -> str:
+    work = []
+    for w in s.get("work", []):
+        link = " " + ext(w["url"], "[paper]", "pub-link") if w.get("url") else ""
+        work.append(f'<li>{esc(w["title"])}{link}</li>')
+    notes = []
+    for n in s.get("notes", []):
+        notes.append(f'<div class="stu-note">{ext(n["url"], esc(n["text"])) if n.get("url") else esc(n["text"])}</div>')
+    award = f'<span class="pub-badge-tracker">{esc(s["award"])}</span>' if s.get("award") else ""
+    return f"""
+<div class="stu-card" data-filter-item data-type="{s['type']}">
+  <div class="stu-head"><span class="stu-name">{esc(s['name'])}</span><span class="stu-years">{esc(s['years'])}</span></div>
+  <div class="stu-tags"><span class="stu-type t-{s['type']}">{TYPE_LABEL[s['type']]}</span>{award}</div>
+  <div class="stu-program">{esc(s['program'])}</div>
+  <ul class="stu-work">{''.join(work)}</ul>
+  {''.join(notes)}
+</div>"""
+
+
+def intern_box(intro) -> str:
+    return f"""
+<div class="hero-highlight-box">
+  <div class="hero-highlight-label">{esc(intro['title'])}</div>
+  <p class="hero-highlight-text">{esc(intro['text'])} {ext(intro['link'], esc(intro['link_text']))}</p>
+</div>"""
+
+
+def build_mentorship(m) -> None:
+    recent = [s for s in m["students"] if s.get("recent")]
+    write("mentorship-teaser.md", intern_box(m["intro"]) + '<div class="stu-grid">' + "".join(student_card(s) for s in recent) + "</div>")
+    present = [t for t in TYPE_LABEL if any(s["type"] == t for s in m["students"])]
+    filters = f"""
+<div class="filters">
+  <div class="filter-row"><span class="filter-label">Type</span>{chips('type', [(t, TYPE_LABEL[t]) for t in present])}</div>
+  <div class="filter-count" aria-live="polite"></div>
+</div>"""
+    write("mentorship-intro.md", intern_box(m["intro"]))
+    write("mentorship-all.md", f'<div class="filterable">{filters}<div class="stu-grid">{"".join(student_card(s) for s in m["students"])}</div>{FILTER_JS}</div>')
+
+
+# ------------------------------------------------------------------ home page pieces
+def build_profile(p) -> None:
+    cards = []
+    for h in p["highlights"]:
+        links = " · ".join(ext(l["url"], esc(l["label"])) for l in h.get("links", []))
+        cards.append(f"""
+<div class="hl-card">
+  <span class="hl-tag">{esc(h['tag'])}</span>
+  <div class="hl-title">{esc(h['title'])}</div>
+  <p class="hl-text">{esc(h['text'])}</p>
+  <div class="hl-links">{links}</div>
+</div>""")
+    write("highlights.md", '<div class="hl-grid">' + "".join(cards) + "</div>")
+
+    base = p["teaching_site"].rstrip("/") + "/"
+    tcards = []
+    for c in p["teaching_cards"]:
+        tcards.append(f"""
+<a class="tcard" href="{esc(base + c['href'])}">
+  <div class="tcard-img"><img src="{esc(base + c['image'])}" alt="" loading="lazy"></div>
+  <div class="tcard-body"><div class="tcard-title">{esc(c['title'])}</div><div class="tcard-desc">{esc(c['text'])}</div></div>
+</a>""")
+    write("teaching-cards.md", '<div class="tgrid">' + "".join(tcards) + "</div>")
+
+    edu = "".join(
+        f'<li class="simple-item"><div class="item-title">{esc(e["title"])}</div>'
+        f'<div class="item-meta">{"<br>".join(esc(l) for l in e["lines"])}</div></li>' for e in p["education"])
+    write("education.md", f'<ul class="simple-list">{edu}</ul>')
+
+    aw = "".join(
+        f'<div class="award-item"><div class="award-year">{esc(a["years"])}</div>'
+        f'<div><div class="award-title">{esc(a["title"])}</div><div class="award-org">{esc(a["detail"])}</div></div></div>'
+        for a in p["awards"])
+    write("awards.md", f'<div class="simple-list">{aw}</div>')
+
+    pr = []
+    for x in p["press"]:
+        badge = f'<span class="press-badge">{esc(x["badge"])}</span>' if x.get("badge") else ""
+        cls = "press-item press-item-highlight" if x.get("badge") else "press-item"
+        pr.append(f'<a href="{esc(x["url"])}" target="_blank" rel="noopener" class="{cls}">'
+                  f'<div class="press-source">{badge}{esc(x["source"])}</div><div class="press-title">{esc(x["title"])}</div></a>')
+    write("press.md", "<div>" + "".join(pr) + "</div>")
+
+
+def main() -> None:
+    GEN.mkdir(exist_ok=True)
+    for f in GEN.glob("*.md"):
+        f.unlink()
+    build_publications(load("publications.yml"))
+    build_talks(load("talks.yml"))
+    build_mentorship(load("mentorship.yml"))
+    build_profile(load("profile.yml"))
+    print("Generated", ", ".join(sorted(f.name for f in GEN.glob("*.md"))))
+
+
+if __name__ == "__main__":
+    main()

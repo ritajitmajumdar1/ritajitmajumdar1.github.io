@@ -1,0 +1,133 @@
+---
+title: "Ritajit Majumdar"
+pagetitle: "Research Scientist, IBM Quantum"
+description: "Ritajit Majumdar is a Research Scientist on the Quantum Algorithm Engineering Team at IBM Quantum, working on quantum error mitigation and correction, near-term quantum algorithms, and combinatorial optimization on quantum computers."
+body-classes: home
+open-graph:
+  title: "Ritajit Majumdar — Research Scientist, IBM Quantum"
+twitter-card:
+  title: "Ritajit Majumdar — Research Scientist, IBM Quantum"
+  card-style: summary
+page-layout: full
+---
+
+```{=html}
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-photo-wrap"><img class="hero-photo" src="assets/img/profile.jpg" alt="Ritajit Majumdar"></div>
+    <div class="hero-text">
+      <h1 class="hero-name">Ritajit Majumdar</h1>
+      <p class="hero-role">Research Scientist, Quantum Algorithm Engineering Team, IBM Quantum</p>
+      <p class="hero-lead"><strong>Making quantum computing practical on today&rsquo;s noisy hardware.</strong>
+      At IBM Quantum, I work on making quantum computation practical at utility scale, collaborating
+      with academia across algorithms, error mitigation and quantum-classical workflows.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#about">About me</a>
+        <a class="btn btn-ghost" href="publications.html">Publications</a>
+        <a class="btn btn-ghost" href="https://ritajitmajumdar1.github.io/Teaching/">Teaching materials ↗</a>
+      </div>
+      <div class="hero-links">
+        <a href="https://scholar.google.com/citations?user=ikohpY4AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/ritajit-majumdar-59683442/">LinkedIn</a>
+        <a href="https://github.com/ritajitmajumdar1">GitHub</a>
+        <span>majumdar.ritajit [at] gmail.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+::: {.container}
+
+::: {#highlights .psec}
+[Research]{.sec-label}
+
+## Highlights {#h-highlights .sec-title}
+
+{{< include _gen/highlights.md >}}
+:::
+
+::: {#publications .psec}
+[Research]{.sec-label}
+
+## Selected publications {#h-selected-publications .sec-title}
+
+{{< include _gen/selected-pubs.md >}}
+
+[All publications and patents →](publications.qmd){.btn-text} [Google Scholar ↗](https://scholar.google.com/citations?hl=en&user=ikohpY4AAAAJ){.btn-text}
+:::
+
+::: {#talks .psec}
+[Outreach]{.sec-label}
+
+## Recent talks {#h-recent-talks .sec-title}
+
+{{< include _gen/recent-talks.md >}}
+
+[All talks and tutorials →](talks.qmd){.btn-text}
+:::
+
+::: {#teaching .psec}
+[Education]{.sec-label}
+
+## Teaching {#h-teaching .sec-title}
+
+I have taught as guest faculty at Yonsei University (CSI6727), on NPTEL with IIT Madras, in the
+AICTE-DST Quantum Technology lecture series across 10+ institutions, and in semester courses at the
+S N Bose National Centre for Basic Sciences and the University of Calcutta. My notebooks,
+handwritten notes and video lectures are all on my teaching website.
+
+{{< include _gen/teaching-cards.md >}}
+
+[Go to the teaching website ↗](https://ritajitmajumdar1.github.io/Teaching/){.btn .btn-primary}
+:::
+
+::: {#mentorship .psec}
+[Guidance]{.sec-label}
+
+## Student mentorship {#h-student-mentorship .sec-title}
+
+{{< include _gen/mentorship-teaser.md >}}
+
+[All students and projects →](mentorship.qmd){.btn-text}
+:::
+
+::: {#about .psec}
+[About]{.sec-label}
+
+## A little about me {#h-a-little-about-me .sec-title}
+
+My recent work centers on error mitigation, noise characterization, and other techniques to make
+quantum processors reliable. Working with academia, I have applied these to high-energy and
+condensed-matter physics problems, publishing large-scale demonstrations that push past the limits
+of classical simulability. Apart from this, resource-aware scheduling and circuit cutting, my other
+area of study, are converging toward a quantum-centric supercomputing paradigm: QPUs as
+noise-characterized, schedulable accelerators alongside classical infrastructure, a direction my
+growing work in combinatorial optimization is now connecting to. During my PhD, I worked on
+higher-dimensional (qudit) systems, error correction, and circuit optimization.
+
+<details class="edu-details" open>
+<summary>Education</summary>
+
+{{< include _gen/education.md >}}
+
+</details>
+:::
+
+::: {#awards .psec}
+[Recognition]{.sec-label}
+
+## Awards & honors {#h-awards-honors .sec-title}
+
+{{< include _gen/awards.md >}}
+:::
+
+::: {#press .psec}
+[Media]{.sec-label}
+
+## Press {#h-press .sec-title}
+
+{{< include _gen/press.md >}}
+:::
+
+:::

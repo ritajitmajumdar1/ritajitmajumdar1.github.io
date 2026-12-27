@@ -1,0 +1,84 @@
+# Everything on the home page that is not a publication, talk or student.
+
+highlights:
+  - tag: Quantum advantage
+    title: Non-Abelian hadron dynamics on noisy quantum processors
+    text: The first, and to date only, entry from India on the Quantum Advantage Tracker.
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2602.18080"}
+      - {label: Tracker, url: "https://quantum-advantage-tracker.github.io/trackers/observable-estimations?instance=su2_hadron_dynamics_lsh_x_100_meson"}
+  - tag: Optimization
+    title: Max-Cut QAOA on non-hardware-native graphs
+    text: MinLA surrogates and configuration recovery; an IBM internship project with dedicated technical coverage by Quantum Zeitgeist.
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2611.18002"}
+      - {label: Coverage, url: "https://quantumzeitgeist.com/ibm-cut-two-qubit-depth-quantum/"}
+  - tag: Quantum simulation
+    title: Krylov diagonalization of large many-body Hamiltonians
+    text: Krylov diagonalization on a quantum processor, published in Nature Communications.
+    links:
+      - {label: Paper, url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ikohpY4AAAAJ&citation_for_view=ikohpY4AAAAJ:RYcK_YlVTxYC"}
+  - tag: Circuit cutting
+    title: Low-overhead circuit cutting with operator backpropagation
+    text: An IBM internship project (Best Paper runner-up), published in Quantum Information Processing and accepted as a tutorial at IEEE Quantum Week 2025.
+    links:
+      - {label: Paper, url: "https://link.springer.com/article/10.1007/s11128-026-05287-x"}
+
+education:
+  - title: PhD · Computer Science · Indian Statistical Institute
+    lines:
+      - 2018 – 2022 · Degree awarded 2024 · Advisor Prof. Susmita Sur-Kolay
+      - Fulbright-Nehru Doctoral Research Fellow (2021–2022), 8 months at IBM T. J. Watson Research Center, New York · Mentor Dr. Christopher J. Wood
+  - title: M.Tech · Computer Science and Engineering · University of Calcutta
+    lines:
+      - 2014 – 2016 · Gold Medalist, 1st Rank
+
+awards:
+  - years: 2022–2025 · NERSC
+    title: Director's Reserve Allocation Award
+    detail: PI, 50,000 node-hours/year · National Energy Research Scientific Computing Center, U.S. DOE
+  - years: 2021–2022 · USIEF
+    title: Fulbright-Nehru Doctoral Research Fellowship
+    detail: 8-month research stay at IBM T. J. Watson Research Center, New York
+  - years: 2017–2018 · DST
+    title: DST INSPIRE Scholarship
+    detail: Department of Science and Technology, Govt. of India
+  - years: 2014–2016 · AICTE
+    title: AICTE Scholarship
+    detail: For pursuing M.Tech · All India Council for Technical Education
+
+press:
+  - source: Press Information Bureau, Govt. of India
+    badge: Cited in Parliament
+    title: Quantum simulation of the strong nuclear force on a 120-qubit IBM processor, cited in a written reply in the Lok Sabha on the development of quantum algorithms by Indian research institutions
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291151&reg=48&lang=1
+  - source: Quantum Zeitgeist
+    title: Quantum Simulation Hints at How Strings May Break Inside Exotic Materials
+    url: https://quantumzeitgeist.com/quantum-simulation-string-dynamics-gauge-theory-materials/
+  - source: Quantum Zeitgeist
+    title: Quantum Simulation Shows String Persistence Shifts at Magnetic Couplings Between One & Two
+    url: https://quantumzeitgeist.com/quantum-simulation-string-persistence-magnetic-couplings-lattice/
+  - source: Quantum Zeitgeist
+    title: Researchers Cut Two-qubit Depth In Quantum Algorithm Using Classical Optimisation
+    url: https://quantumzeitgeist.com/ibm-cut-two-qubit-depth-quantum/
+  - source: The Hindu
+    title: Indian Lab Designs Quantum Algorithm to Beat Classical Computers
+    url: https://www.thehindu.com/sci-tech/science/indian-lab-designs-quantum-algorithm-to-beat-classical-computers/article71198433.ece
+  - source: Times of India
+    title: IBM is at the Forefront of Quantum Computing Tech
+    url: https://timesofindia.indiatimes.com/technology/times-techies/ibm-is-at-the-forefront-of-quantum-computing-tech/articleshow/111619851.cms
+
+teaching_site: https://ritajitmajumdar1.github.io/Teaching/
+teaching_cards:
+  - title: Start here
+    text: A short path from the maths of a qubit to a full application on hardware.
+    href: "#start-here"
+    image: assets/gen/thumbs/bloch.jpg
+  - title: Browse by topic
+    text: Foundations, Qiskit, compilation, noise and error mitigation, optimization, channels and error correction.
+    href: materials.html
+    image: assets/gen/thumbs/a-matrix-mem.jpg
+  - title: Courses & workshops
+    text: Yonsei CSI6727, NPTEL with IIT Madras, the AICTE-DST lecture series, S N Bose Centre and more.
+    href: courses.html
+    image: assets/gen/thumbs/qaoa-qopt.jpg

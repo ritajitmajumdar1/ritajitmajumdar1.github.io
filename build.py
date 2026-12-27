@@ -195,7 +195,15 @@ def student_card(s) -> str:
             work.append(f'<li>{esc(w["title"])}</li>')
     notes = []
     for n in s.get("notes", []):
-        notes.append(f'<div class="stu-note">{ext(n["url"], esc(n["text"])) if n.get("url") else esc(n["text"])}</div>')
+        if n.get("url") and n.get("link_text"):
+            # link only the named phrase inside the note text
+            pre, _, post = n["text"].partition(n["link_text"])
+            body = esc(pre) + ext(n["url"], esc(n["link_text"])) + esc(post)
+        elif n.get("url"):
+            body = ext(n["url"], esc(n["text"]))
+        else:
+            body = esc(n["text"])
+        notes.append(f'<div class="stu-note">{body}</div>')
     award = f'<span class="pub-badge-tracker">{esc(s["award"])}</span>' if s.get("award") else ""
     return f"""
 <div class="stu-card{' stu-wide' if s.get('wide') else ''}" data-filter-item data-type="{s['type']}">

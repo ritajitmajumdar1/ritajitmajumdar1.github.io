@@ -108,7 +108,17 @@ body.quarto-dark .pub-badge-tracker { color: #14181d; }
 .hero-highlight-label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
 .hero-highlight-text { margin: 0; font-size: .93rem; color: var(--ink-mid); }
 .hero-highlight-text a { font-weight: 600; }
-.stu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.stu-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 640px) {
+  .stu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stu-wide { grid-column: span 2; }
+  .stu-wide .pv-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+}
+@media (min-width: 992px) { .stu-grid-home { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Two short cards stacked in one cell, sharing the row height */
+.stu-stack { display: flex; flex-direction: column; gap: 1rem; }
+.stu-stack > .stu-card { flex: 1 1 auto; }
+.stu-stack:not(:has(> .stu-card:not([hidden]))) { display: none; }
 .stu-card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: .9rem 1rem; box-shadow: var(--shadow); }
 .stu-card[hidden] { display: none; }
 .stu-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
@@ -122,6 +132,21 @@ body.quarto-dark .pub-badge-tracker { color: #14181d; }
 .stu-work { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; color: var(--ink); }
 .stu-work li { margin-bottom: .2rem; }
 .stu-note { font-size: .84rem; color: var(--ink-light); margin-top: .2rem; }
+/* Paper previews on mentorship cards */
+.pv-list { display: flex; flex-direction: column; gap: .6rem; margin: .55rem 0 .2rem; }
+.pv { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--card); transition: border-color .15s, box-shadow .15s; }
+.pv:hover, .pv:focus-within { border-color: var(--accent); box-shadow: var(--shadow); }
+.pv-fig { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: #fff; border-bottom: 1px solid var(--rule); padding: .35rem; }
+.pv-fig img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pv-body { padding: .5rem .65rem .55rem; }
+.pv-title { display: block; font-size: .88rem; line-height: 1.35; font-weight: 600; color: var(--accent); text-decoration: none; }
+.pv-title:hover { text-decoration: underline; }
+.pv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .3rem; font-size: .76rem; color: var(--ink-light); }
+.pv-alt { font-size: .7rem; font-weight: 600; color: var(--accent); border: 1px solid var(--rule); border-radius: 999px; padding: 0 .45rem; text-decoration: none; }
+.pv-alt:hover { border-color: var(--accent); text-decoration: none; }
+.pv-kind { font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .05rem .4rem; border-radius: 999px; }
+.pv-kind.k-pub { background: var(--v-nature-bg); color: var(--v-nature-fg); }
+.pv-kind.k-pre { background: var(--v-arxiv-bg); color: var(--v-arxiv-fg); }
 
 /* ---------- teaching cards (same as the teaching site) ---------- */
 .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0 1.2rem; }

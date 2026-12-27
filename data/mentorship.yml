@@ -1,10 +1,19 @@
-# Students mentored. Newest first.
+# Students mentored. Roughly newest first; the order is also the layout order on the page.
+# Two cards in a row without paper previews are stacked in one grid cell, so they line up
+# with the taller cards that have previews.
 #   type:    internship | thesis | project | program   (used by the filter)
 #   program: shown under the name
 #   award:   optional pill (e.g. a paper award)
-#   work:    list of {title, url}; url is the paper, if there is one
+#   work:    list of {title, url, venue, year, preview, credit}
+#            url:     the paper; for published papers, the journal version (not arXiv)
+#            venue:   journal name, or "arXiv" for a preprint
+#            preview: an image in assets/img/mentorship/ (a key figure; from the published
+#                     version when the paper is published)
+#            credit:  licence/credit line for the figure, if it needs one
+#            arxiv:   optional arXiv link shown next to a published paper's venue
 #   notes:   extra lines, each {text, url}
 #   recent:  true = also shown on the home page
+#   wide:    true = card spans two columns, its papers side by side
 
 intro:
   title: For prospective interns
@@ -22,8 +31,11 @@ students:
     program: IBM Summer Internship
     recent: true
     work:
-      - title: Max-Cut QAOA on Non-Hardware-Native Graphs via MinLA Surrogates and Configuration Recovery
+      - title: Max-Cut QAOA on non-hardware-native graphs via MinLA surrogates and configuration recovery
         url: https://arxiv.org/abs/2611.18002
+        venue: arXiv
+        year: 2026
+        preview: minla-qaoa.png
     notes:
       - text: Independent technical media coverage by Quantum Zeitgeist
         url: https://quantumzeitgeist.com/ibm-cut-two-qubit-depth-quantum/
@@ -32,22 +44,35 @@ students:
     years: "2026"
     type: internship
     program: IBM Summer Internship
-    recent: true
     work:
       - title: Integrating Shaded Lightcone PEC and Propagated Noise Absorption error mitigation techniques
     notes:
       - text: Tutorial at IEEE Quantum Week 2026
+
+  - name: Aryaman Manish Kolhe
+    years: "2025"
+    type: internship
+    program: IBM Summer Internship
+    work:
+      - title: Effect of error mitigation on variational algorithms
 
   - name: Debarthi Pal
     years: 2025 – 2026
     type: thesis
     program: Master's Thesis, IISc Bangalore, co-supervised with Prof. Yogesh Simmhan
     recent: true
+    wide: true
     work:
-      - title: Noise-aware circuit cutting strategy selection under hardware noise non-uniformity
+      - title: Noise-aware selection of circuit cutting strategies under hardware noise non-uniformity
         url: https://arxiv.org/abs/2604.24422
-      - title: Folding-free zero-noise extrapolation using layout-induced noise diversity
+        venue: arXiv
+        year: 2026
+        preview: noise-aware-cutting.png
+      - title: Folding-free zero-noise extrapolation by layout-induced noise diversity
         url: https://arxiv.org/abs/2603.13949
+        venue: arXiv
+        year: 2026
+        preview: ff-zne.png
 
   - name: Debarthi Pal
     years: "2025"
@@ -57,23 +82,24 @@ students:
     work:
       - title: Low overhead circuit cutting with operator backpropagation
         url: https://link.springer.com/article/10.1007/s11128-026-05287-x
+        venue: Quantum Information Processing
+        year: 2026
+        arxiv: https://arxiv.org/abs/2510.19467
+        preview: circuit-cutting-obp.png
     notes:
       - text: Accepted as a tutorial at IEEE Quantum Week 2025
-
-  - name: Aryaman Manish Kolhe
-    years: "2025"
-    type: internship
-    program: IBM Summer Internship
-    work:
-      - title: Effect of error mitigation on variational algorithms
 
   - name: Shikhar Srivastava
     years: 2024 – 2025
     type: thesis
     program: Master's Thesis, IISc Bangalore, co-supervised with Prof. Yogesh Simmhan
     work:
-      - title: Targeted estimation of layout noise using quality indicator circuits
+      - title: Lightweight targeted estimation of layout noise in a quantum computer using quality indicator circuits
         url: https://link.springer.com/article/10.1007/s11128-026-05326-7
+        venue: Quantum Information Processing
+        year: 2026
+        arxiv: https://arxiv.org/abs/2509.18679
+        preview: qic-layout-noise.png
 
   - name: QIntern 2022
     years: "2022"
@@ -82,6 +108,10 @@ students:
     work:
       - title: Surface code design for asymmetric error channels
         url: https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/qtc2.12042
+        venue: IET Quantum Communication
+        year: 2022
+        preview: surface-code-asymmetric.jpg
+        credit: "Figure: IET Quantum Communication (2022), CC BY 4.0"
 
   - name: Srijita Nandi
     years: "2021"
@@ -90,3 +120,6 @@ students:
     work:
       - title: "Amplitude damping error on QKD: effect and a probable bypass"
         url: https://www.worldscientific.com/doi/abs/10.1142/S021773232350058X
+        venue: Modern Physics Letters A
+        year: 2023
+        preview: qkd-amplitude-damping.png

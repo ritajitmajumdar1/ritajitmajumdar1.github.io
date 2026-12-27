@@ -229,15 +229,33 @@ def student_grid(students, cls="stu-grid") -> str:
 
 def intern_box(intro) -> str:
     return f"""
-<div class="hero-highlight-box">
-  <div class="hero-highlight-label">{esc(intro['title'])}</div>
-  <p class="hero-highlight-text">{esc(intro['text'])} {ext(intro['link'], esc(intro['link_text']))}</p>
+<div class="intern-cta">
+  <div class="intern-cta-text"><span class="intern-cta-label">{esc(intro['title'])}</span>{esc(intro['text'])}</div>
+  <a class="intern-cta-btn" href="{esc(intro['link'])}" target="_blank" rel="noopener">Read the notes ↗</a>
+</div>"""
+
+
+def home_work_card(s, w) -> str:
+    """Home page: one paper by a student, as an equal-size card (like the teaching cards)."""
+    link = f'href="{esc(w["url"])}" target="_blank" rel="noopener"'
+    published = w.get("venue", "arXiv") != "arXiv"
+    kind = '<span class="pv-kind k-pub">Published</span>' if published else '<span class="pv-kind k-pre">Preprint</span>'
+    venue = " · ".join(str(x) for x in (w.get("venue"), w.get("year")) if x)
+    return f"""
+<div class="swork">
+  <a class="swork-img" {link} tabindex="-1" aria-hidden="true"><img src="assets/img/mentorship/{esc(w['preview'])}" alt="" loading="lazy"></a>
+  <div class="swork-body">
+    <div class="swork-who">{esc(s['name'])} · {TYPE_LABEL[s['type']]}</div>
+    <a class="swork-title" {link}>{esc(w['title'])}</a>
+    <div class="pv-meta">{kind}<span class="pv-venue">{esc(venue)}</span></div>
+  </div>
 </div>"""
 
 
 def build_mentorship(m) -> None:
-    recent = [s for s in m["students"] if s.get("recent")]
-    write("mentorship-teaser.md", intern_box(m["intro"]) + student_grid(recent, "stu-grid stu-grid-home"))
+    picks = [(s, w) for s in m["students"] for w in s.get("work", []) if w.get("home") and w.get("preview")]
+    write("mentorship-teaser.md", '<div class="swork-grid">' + "".join(home_work_card(s, w) for s, w in picks) + "</div>")
+    write("mentorship-cta.md", intern_box(m["intro"]))
     present = [t for t in TYPE_LABEL if any(s["type"] == t for s in m["students"])]
     filters = f"""
 <div class="filters">

@@ -169,23 +169,62 @@ def build_talks(talks) -> None:
 TYPE_LABEL = {"internship": "IBM internship", "thesis": "Master's thesis", "project": "Project student", "program": "Mentoring programme"}
 
 
+def paper_preview(w) -> str:
+    """A paper as a preview: key figure, title, Published/Preprint, venue and year."""
+    url = esc(w["url"])
+    link = f'href="{url}" target="_blank" rel="noopener"'
+    published = w.get("venue", "arXiv") != "arXiv"
+    kind = '<span class="pv-kind k-pub">Published</span>' if published else '<span class="pv-kind k-pre">Preprint</span>'
+    venue = " · ".join(str(x) for x in (w.get("venue"), w.get("year")) if x)
+    arxiv = f'<a class="pv-alt" href="{esc(w["arxiv"])}" target="_blank" rel="noopener">arXiv</a>' if w.get("arxiv") else ""
+    fig = ""
+    if w.get("preview"):
+        credit = f' title="{esc(w["credit"])}"' if w.get("credit") else ""
+        fig = (f'<a class="pv-fig" {link} tabindex="-1" aria-hidden="true"{credit}>'
+               f'<img src="assets/img/mentorship/{esc(w["preview"])}" alt="" loading="lazy"></a>')
+    return (f'<div class="pv">{fig}<div class="pv-body"><a class="pv-title" {link}>{esc(w["title"])}</a>'
+            f'<div class="pv-meta">{kind}<span class="pv-venue">{esc(venue)}</span>{arxiv}</div></div></div>')
+
+
 def student_card(s) -> str:
-    work = []
+    papers, work = [], []
     for w in s.get("work", []):
-        link = " " + ext(w["url"], "[paper]", "pub-link") if w.get("url") else ""
-        work.append(f'<li>{esc(w["title"])}{link}</li>')
+        if w.get("url"):
+            papers.append(paper_preview(w))
+        else:
+            work.append(f'<li>{esc(w["title"])}</li>')
     notes = []
     for n in s.get("notes", []):
         notes.append(f'<div class="stu-note">{ext(n["url"], esc(n["text"])) if n.get("url") else esc(n["text"])}</div>')
     award = f'<span class="pub-badge-tracker">{esc(s["award"])}</span>' if s.get("award") else ""
     return f"""
-<div class="stu-card" data-filter-item data-type="{s['type']}">
+<div class="stu-card{' stu-wide' if s.get('wide') else ''}" data-filter-item data-type="{s['type']}">
   <div class="stu-head"><span class="stu-name">{esc(s['name'])}</span><span class="stu-years">{esc(s['years'])}</span></div>
   <div class="stu-tags"><span class="stu-type t-{s['type']}">{TYPE_LABEL[s['type']]}</span>{award}</div>
   <div class="stu-program">{esc(s['program'])}</div>
-  <ul class="stu-work">{''.join(work)}</ul>
+  {f'<ul class="stu-work">{"".join(work)}</ul>' if work else ''}
+  {f'<div class="pv-list">{"".join(papers)}</div>' if papers else ''}
   {''.join(notes)}
 </div>"""
+
+
+def has_preview(s) -> bool:
+    return any(w.get("preview") for w in s.get("work", []))
+
+
+def student_grid(students, cls="stu-grid") -> str:
+    """Cards in a grid; two neighbouring cards without previews share one cell, stacked."""
+    out, i = [], 0
+    while i < len(students):
+        s = students[i]
+        nxt = students[i + 1] if i + 1 < len(students) else None
+        if nxt and not has_preview(s) and not has_preview(nxt) and not s.get("wide") and not nxt.get("wide"):
+            out.append(f'<div class="stu-stack">{student_card(s)}{student_card(nxt)}</div>')
+            i += 2
+        else:
+            out.append(student_card(s))
+            i += 1
+    return f'<div class="{cls}">{"".join(out)}</div>'
 
 
 def intern_box(intro) -> str:
@@ -198,7 +237,7 @@ def intern_box(intro) -> str:
 
 def build_mentorship(m) -> None:
     recent = [s for s in m["students"] if s.get("recent")]
-    write("mentorship-teaser.md", intern_box(m["intro"]) + '<div class="stu-grid">' + "".join(student_card(s) for s in recent) + "</div>")
+    write("mentorship-teaser.md", intern_box(m["intro"]) + student_grid(recent, "stu-grid stu-grid-home"))
     present = [t for t in TYPE_LABEL if any(s["type"] == t for s in m["students"])]
     filters = f"""
 <div class="filters">
@@ -206,7 +245,7 @@ def build_mentorship(m) -> None:
   <div class="filter-count" aria-live="polite"></div>
 </div>"""
     write("mentorship-intro.md", intern_box(m["intro"]))
-    write("mentorship-all.md", f'<div class="filterable">{filters}<div class="stu-grid">{"".join(student_card(s) for s in m["students"])}</div>{FILTER_JS}</div>')
+    write("mentorship-all.md", f'<div class="filterable">{filters}{student_grid(m["students"])}{FILTER_JS}</div>')
 
 
 # ------------------------------------------------------------------ home page pieces

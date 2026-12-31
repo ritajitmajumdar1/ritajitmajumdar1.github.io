@@ -1,8 +1,0 @@
----
-title: Publications and patents
-description: Papers, preprints and patents by Ritajit Majumdar, IBM Quantum.
----
-
-For the full list with citations, see [Google Scholar](https://scholar.google.com/citations?hl=en&user=ikohpY4AAAAJ).
-
-{{< include _gen/publications-all.md >}}

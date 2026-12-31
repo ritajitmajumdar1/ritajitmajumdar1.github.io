@@ -13,13 +13,13 @@ Edit a file in `data/` and push. You never need to touch HTML.
 
 | What | File |
 |---|---|
-| Papers and patents (`selected: true` also puts one on the home page) | `data/publications.yml` |
+| Papers and patents (papers appear only with `selected: true`, on the home page; the full paper list is Google Scholar. Every patent appears on the Patents page) | `data/publications.yml` |
 | Invited talks and tutorials (`recent: true` = home page) | `data/talks.yml` |
 | Students and interns (`recent: true` = home page) | `data/mentorship.yml` |
 | Highlights, education, awards, press, teaching cards | `data/profile.yml` |
 
 Hand-written text is in `index.qmd` (hero, teaching paragraph, "A little about me"),
-`publications.qmd`, `talks.qmd` and `mentorship.qmd`. Styles are in `styles/`, and navigation
+`patents.qmd`, `talks.qmd` and `mentorship.qmd`. Styles are in `styles/`, and navigation
 and footer in `_quarto.yml`.
 
 ## Build locally

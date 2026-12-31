@@ -5,7 +5,7 @@
     quarto render          # builds _site/
 
 To add a paper, talk or student, edit the matching file in data/. You never need to
-edit HTML. The hand-written text lives in index.qmd, publications.qmd, talks.qmd and
+edit HTML. The hand-written text lives in index.qmd, patents.qmd, talks.qmd and
 mentorship.qmd.
 """
 from __future__ import annotations
@@ -90,7 +90,7 @@ VENUE_CLASS = {"arXiv": "venue-arxiv", "Journal": "venue-ieee", "Conference": "v
 
 def pub_group(p) -> str:
     if p["kind"] == "patent":
-        return "patent"
+        return "granted" if p["venue"] == "US Patent" else "filed"
     return "preprint" if p["venue"] == "arXiv" else "published"
 
 
@@ -109,22 +109,23 @@ def pub_item(p) -> str:
 
 
 def build_publications(pubs) -> None:
-    sel = [p for p in pubs if p.get("selected")]
+    """Papers: only the selected ones, on the home page (the full list lives on Google
+    Scholar). Patents: all of them, on patents.qmd."""
+    sel = [p for p in pubs if p["kind"] == "paper" and p.get("selected")]
     write("selected-pubs.md", '<div class="pub-list">' + "".join(pub_item(p) for p in sel) + "</div>")
-    years = sorted({p["year"] for p in pubs}, reverse=True)
+
+    patents = [p for p in pubs if p["kind"] == "patent"]
+    years = sorted({p["year"] for p in patents}, reverse=True)
     filters = f"""
 <div class="filters">
-  <div class="filter-row"><span class="filter-label">Type</span>{chips('type', [('published', 'Journal & conference'), ('preprint', 'arXiv preprints'), ('patent', 'Patents')])}</div>
+  <div class="filter-row"><span class="filter-label">Status</span>{chips('type', [('granted', 'Granted'), ('filed', 'Applications')])}</div>
   <div class="filter-row"><span class="filter-label">Year</span>{chips('year', [(str(y), str(y)) for y in years])}</div>
   <div class="filter-count" aria-live="polite"></div>
 </div>"""
-    papers = [p for p in pubs if p["kind"] == "paper"]
-    patents = [p for p in pubs if p["kind"] == "patent"]
     body = (f'<div class="filterable">{filters}'
-            f'<section data-filter-section><h2>Papers</h2><div class="pub-list">{"".join(pub_item(p) for p in papers)}</div></section>'
-            f'<section data-filter-section><h2>Patents</h2><div class="pub-list">{"".join(pub_item(p) for p in patents)}</div></section>'
+            f'<section data-filter-section><div class="pub-list">{"".join(pub_item(p) for p in patents)}</div></section>'
             f'{FILTER_JS}</div>')
-    write("publications-all.md", body)
+    write("patents-all.md", body)
 
 
 # ------------------------------------------------------------------ talks

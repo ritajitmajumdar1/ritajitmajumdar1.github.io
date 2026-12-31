@@ -3,6 +3,8 @@ title: "Ritajit Majumdar"
 pagetitle: "Research Scientist, IBM Quantum"
 description: "Ritajit Majumdar is a Research Scientist on the Quantum Algorithm Engineering Team at IBM Quantum, working on quantum error mitigation and correction, near-term quantum algorithms, and combinatorial optimization on quantum computers."
 body-classes: home
+aliases:
+  - publications.html
 open-graph:
   title: "Ritajit Majumdar — Research Scientist, IBM Quantum"
 twitter-card:
@@ -23,7 +25,7 @@ page-layout: full
       with academia across algorithms, error mitigation and quantum-classical workflows.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#about">About me</a>
-        <a class="btn btn-ghost" href="publications.html">Publications</a>
+        <a class="btn btn-ghost" href="#publications">Publications</a>
         <a class="btn btn-ghost" href="https://ritajitmajumdar1.github.io/Teaching/">Teaching materials ↗</a>
       </div>
       <div class="hero-links">
@@ -54,7 +56,7 @@ page-layout: full
 
 {{< include _gen/selected-pubs.md >}}
 
-[All publications and patents →](publications.qmd){.btn-text} [Google Scholar ↗](https://scholar.google.com/citations?hl=en&user=ikohpY4AAAAJ){.btn-text}
+[All publications on Google Scholar ↗](https://scholar.google.com/citations?hl=en&user=ikohpY4AAAAJ){.btn-text} [Patents →](patents.qmd){.btn-text}
 :::
 
 ::: {#talks .psec}

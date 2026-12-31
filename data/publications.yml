@@ -99,23 +99,53 @@
 
 - kind: patent
   venue: US Patent
+  badge: Granted · 2026
+  year: 2026
+  title: Quantum Error Mitigation for Probability Distributions
+  authors: "**R. Majumdar**, P. Rivero Ramirez, S. Majumder, Z. K. Minev"
+  meta: US 12,801,971
+  links:
+    - {label: link, url: "https://patents.google.com/patent/US12801971B2"}
+
+- kind: patent
+  venue: US Patent
   badge: Granted · 2025
   year: 2025
   title: Calibrating a Quantum Error Mitigation Technique
   authors: D. S. Wang, **R. Majumdar**, P. Rivero Ramirez
   meta: US 12,198,013
   links:
-    - {label: link, url: "https://patents.google.com/patent/US20250013907A1"}
+    - {label: link, url: "https://patents.google.com/patent/US12198013B1"}
+
+- kind: patent
+  venue: US Patent App.
+  badge: Filed 2025
+  year: 2025
+  title: Implementing Zero Noise Extrapolation without Folding
+  authors: "**R. Majumdar**, P. Rivero Ramirez, D. Kremer Garcia, J. Cruz Benito, F. J. Martín Fernández, I. Durán Martínez, A. Rivero García, I. Faro Sertage"
+  meta: US 2026/0252943 A1
+  links:
+    - {label: link, url: "https://patents.google.com/patent/US20260252943A1"}
+
+- kind: patent
+  venue: US Patent App.
+  badge: Filed 2025
+  year: 2025
+  title: Artificially Intelligent Transpilation of General Quantum Circuits
+  authors: "D. Madan, D. Vinayagamurthy, A. Ray, **R. Majumdar**, M. R. Laskar, K. K. Dasgupta, L. V. Subramaniam, D. Kremer Garcia, J. Cruz Benito"
+  meta: US 2026/0340463 A1
+  links:
+    - {label: link, url: "https://patents.google.com/patent/US20260340463A1"}
 
 - kind: patent
   venue: US Patent App.
   badge: Filed 2024
   year: 2024
-  title: Quantum Error Mitigation for Probability Distributions
-  authors: "**R. Majumdar**, P. Rivero Ramirez, S. Majumder, Z. K. Minev"
-  meta: US 2026/0099753 A1
+  title: Obtaining the Best Noise Factors and Extrapolator to Be Used in Quantum Error Mitigation
+  authors: "**R. Majumdar**, D. Madan, D. Vinayagamurthy, A. Ray"
+  meta: US 2026/0268197 A1
   links:
-    - {label: link, url: "https://patents.google.com/patent/US20260099753A1"}
+    - {label: link, url: "https://patents.google.com/patent/US20260268197A1"}
 
 - kind: patent
   venue: US Patent App.

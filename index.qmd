@@ -20,9 +20,9 @@ page-layout: full
     <div class="hero-text">
       <h1 class="hero-name">Ritajit Majumdar</h1>
       <p class="hero-role">Research Scientist, Quantum Algorithm Engineering Team, IBM Quantum</p>
-      <p class="hero-lead"><strong>Making quantum computing practical on today&rsquo;s noisy hardware.</strong>
-      At IBM Quantum, I work on making quantum computation practical at utility scale, collaborating
-      with academia across algorithms, error mitigation and quantum-classical workflows.</p>
+      <p class="hero-lead"><strong>Reliable results from noisy quantum processors, at 100+ qubits.</strong>
+      At IBM Quantum, I work with academic groups to turn problems in physics and optimization into
+      large-scale experiments, using error mitigation, noise characterization and quantum-classical workflows.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#about">About me</a>
         <a class="btn btn-ghost" href="#highlights">Research</a>
@@ -96,17 +96,18 @@ IISc Bangalore.
 
 ## A little about me {#h-a-little-about-me .sec-title}
 
-My recent work centers on error mitigation, noise characterization, and other techniques to make
-quantum processors reliable. Working with academia, I have applied these to high-energy and
-condensed-matter physics problems, publishing large-scale demonstrations that push past the limits
-of classical simulability. Apart from this, resource-aware scheduling and circuit cutting, my other
-area of study, are converging toward a quantum-centric supercomputing paradigm: QPUs as
-noise-characterized, schedulable accelerators alongside classical infrastructure, a direction my
-growing work in combinatorial optimization is now connecting to. During my PhD, I worked on
-higher-dimensional (qudit) systems, error correction, and circuit optimization.
+I started out teaching computer science in Kolkata, and I still teach whenever I can. During my PhD
+at the Indian Statistical Institute I worked on qudits, quantum error correction and circuit
+optimization, and a Fulbright-Nehru fellowship took me to IBM's T. J. Watson Research Center for
+eight months. I joined IBM Quantum in 2023.
+
+Most of my time now goes into getting trustworthy answers out of noisy processors: error mitigation,
+noise characterization, and the scheduling and circuit-cutting methods that let a quantum processor
+work alongside classical computers. Much of it happens with academic groups, taking a question in
+physics or optimization to an experiment on more than 100 qubits, and with the students I mentor.
 
 <details class="edu-details">
-<summary>Education</summary>
+<summary>Formal version: positions and education</summary>
 <div class="edu-body">
 
 {{< include _gen/education.md >}}

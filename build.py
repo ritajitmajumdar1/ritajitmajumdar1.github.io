@@ -109,11 +109,8 @@ def pub_item(p) -> str:
 
 
 def build_publications(pubs) -> None:
-    """Papers: only the selected ones, on the home page (the full list lives on Google
-    Scholar). Patents: all of them, on patents.qmd."""
-    sel = [p for p in pubs if p["kind"] == "paper" and p.get("selected")]
-    write("selected-pubs.md", '<div class="pub-list">' + "".join(pub_item(p) for p in sel) + "</div>")
-
+    """Patents: all of them, on patents.qmd. Papers are not listed on the site: the home
+    page shows the research highlights (data/profile.yml) and links to Google Scholar."""
     patents = [p for p in pubs if p["kind"] == "patent"]
     years = sorted({p["year"] for p in patents}, reverse=True)
     filters = f"""
@@ -280,8 +277,14 @@ def build_profile(p) -> None:
     cards = []
     for h in p["highlights"]:
         links = " · ".join(ext(l["url"], esc(l["label"])) for l in h.get("links", []))
+        fig = ""
+        if h.get("figure"):
+            cap = f'<figcaption>{esc(h["figure_caption"])}</figcaption>' if h.get("figure_caption") else ""
+            fig = (f'<figure class="hl-fig"><div class="hl-fig-img"><img src="assets/img/highlights/{esc(h["figure"])}" '
+                   f'alt="{esc(h.get("figure_caption", h["title"]))}" loading="lazy"></div>{cap}</figure>')
         cards.append(f"""
 <div class="hl-card">
+  {fig}
   <span class="hl-tag">{esc(h['tag'])}</span>
   <div class="hl-title">{esc(h['title'])}</div>
   <p class="hl-text">{esc(h['text'])}</p>

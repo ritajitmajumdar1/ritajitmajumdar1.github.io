@@ -60,9 +60,15 @@ body.quarto-dark .btn-primary { color: #14181d !important; }
 }
 
 /* ---------- highlights ---------- */
-.hl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
-@media (max-width: 400px) { .hl-grid { grid-template-columns: 1fr; } }
-.hl-card { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.1rem; box-shadow: var(--shadow); }
+.hl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+@media (max-width: 760px) { .hl-grid { grid-template-columns: 1fr; } }
+.hl-card { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.1rem; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.hl-card .hl-links { margin-top: auto; }
+.hl-fig { margin: 0 0 .8rem; }
+.hl-fig-img { background: #ffffff; border: 1px solid var(--rule); border-radius: 6px; padding: .4rem; height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-fig-img img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.hl-fig figcaption { font-size: .78rem; color: var(--ink-mid); margin-top: .35rem; line-height: 1.4; }
+@media (max-width: 420px) { .hl-fig-img { height: 200px; } }
 .hl-tag { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .hl-title { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.05rem; line-height: 1.35; margin: .25rem 0 .4rem; }
 .hl-text { font-size: .9rem; color: var(--ink-mid); margin-bottom: .5rem; }

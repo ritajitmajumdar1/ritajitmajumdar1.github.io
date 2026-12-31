@@ -4,7 +4,8 @@
 #   badge:     text next to the venue (usually the year)
 #   year:      used by the year filter
 #   highlight: optional label shown in a coloured pill; highlighted items get a tinted card
-#   selected:  true = also shown on the home page
+#   Only patents are rendered (patents.qmd). Paper entries are kept for reference; the home
+#   page shows the research highlights in data/profile.yml and links to Google Scholar.
 #   authors:   wrap your own name in ** ** to bold it
 #   links:     list of {label, url}
 

@@ -23,8 +23,8 @@ website:
     left:
       - href: index.qmd#about
         text: About
-      - href: index.qmd#publications
-        text: Publications
+      - href: index.qmd#highlights
+        text: Research
       - href: patents.qmd
         text: Patents
       - href: talks.qmd

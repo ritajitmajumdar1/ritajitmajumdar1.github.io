@@ -4,7 +4,7 @@ description: Granted US patents and published patent applications by Ritajit Maj
 ---
 
 Granted US patents and published applications. For papers, see the
-[selected publications](index.qmd#publications) on the home page, or the full list on
+[research highlights](index.qmd#highlights) on the home page, or the full list on
 [Google Scholar ↗](https://scholar.google.com/citations?hl=en&user=ikohpY4AAAAJ).
 
 {{< include _gen/patents-all.md >}}

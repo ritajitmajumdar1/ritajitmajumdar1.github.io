@@ -7,16 +7,16 @@ Teaching materials live on a separate site, built from the
 [Teaching](https://github.com/ritajitmajumdar1/Teaching) repository:
 https://ritajitmajumdar1.github.io/Teaching/
 
-## Add a paper, talk or student
+## Add a highlight, patent, talk or student
 
 Edit a file in `data/` and push. You never need to touch HTML.
 
 | What | File |
 |---|---|
-| Papers and patents (papers appear only with `selected: true`, on the home page; the full paper list is Google Scholar. Every patent appears on the Patents page) | `data/publications.yml` |
+| Patents (all shown on the Patents page; paper entries here are not rendered, and the full paper list is Google Scholar) | `data/publications.yml` |
 | Invited talks and tutorials (`recent: true` = home page) | `data/talks.yml` |
 | Students and interns (`recent: true` = home page) | `data/mentorship.yml` |
-| Highlights, education, awards, press, teaching cards | `data/profile.yml` |
+| Research highlights (paper cards with a figure from `assets/img/highlights/`), education, awards, press, teaching cards | `data/profile.yml` |
 
 Hand-written text is in `index.qmd` (hero, teaching paragraph, "A little about me"),
 `patents.qmd`, `talks.qmd` and `mentorship.qmd`. Styles are in `styles/`, and navigation

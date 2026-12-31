@@ -1,26 +1,38 @@
 # Everything on the home page that is not a publication, talk or student.
 
 highlights:
+  # One card per paper: a key figure (file in assets/img/highlights/), then a short
+  # description of what the paper achieves (at most 3 lines on the card), then links.
   - tag: Quantum advantage
     title: Non-Abelian hadron dynamics on noisy quantum processors
-    text: The first, and to date only, entry from India on the Quantum Advantage Tracker.
+    figure: hadron-dynamics.png
+    text: >-
+      SU(2) hadron dynamics on 60 lattice sites of a 156-qubit IBM processor. The first, and to date only, entry from India on the Quantum Advantage Tracker.
     links:
       - {label: Paper, url: "https://arxiv.org/abs/2602.18080"}
       - {label: Tracker, url: "https://quantum-advantage-tracker.github.io/trackers/observable-estimations?instance=su2_hadron_dynamics_lsh_x_100_meson"}
+      - {label: The Hindu, url: "https://www.thehindu.com/sci-tech/science/indian-lab-designs-quantum-algorithm-to-beat-classical-computers/article71198433.ece"}
+      - {label: Parliament, url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291151&reg=48&lang=1"}
   - tag: Optimization
-    title: Max-Cut QAOA on non-hardware-native graphs
-    text: MinLA surrogates and configuration recovery; an IBM internship project with dedicated technical coverage by Quantum Zeitgeist.
+    title: Surrogate Quantum Optimization (SQO) for Max-Cut
+    figure: sqo-maxcut-time.png
+    text: >-
+      Surrogate circuits and classical recovery solve Max-Cut beyond the hardware graph: the proven optimum at 80 vertices in 45.9 s, 96× faster than CPLEX.
     links:
       - {label: Paper, url: "https://arxiv.org/abs/2611.18002"}
-      - {label: Coverage, url: "https://quantumzeitgeist.com/ibm-cut-two-qubit-depth-quantum/"}
+      - {label: Media coverage, url: "https://quantumzeitgeist.com/ibm-cut-two-qubit-depth-quantum/"}
   - tag: Quantum simulation
     title: Krylov diagonalization of large many-body Hamiltonians
-    text: Krylov diagonalization on a quantum processor, published in Nature Communications.
+    figure: krylov-energies.png
+    text: >-
+      Eigenenergies of 2D many-body Hamiltonians on up to 56 qubits by Krylov quantum diagonalization, with no variational optimization (Nature Communications).
     links:
-      - {label: Paper, url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ikohpY4AAAAJ&citation_for_view=ikohpY4AAAAJ:RYcK_YlVTxYC"}
+      - {label: Paper, url: "https://www.nature.com/articles/s41467-025-59716-z"}
   - tag: Circuit cutting
     title: Low-overhead circuit cutting with operator backpropagation
-    text: An IBM internship project (Best Paper runner-up), published in Quantum Information Processing and accepted as a tutorial at IEEE Quantum Week 2025.
+    figure: obp-cutting.png
+    text: >-
+      Operator backpropagation shrinks circuits before cutting: 3× fewer circuit executions for VQE, 10× for Hamiltonian simulation, at equal or better accuracy.
     links:
       - {label: Paper, url: "https://link.springer.com/article/10.1007/s11128-026-05287-x"}
 

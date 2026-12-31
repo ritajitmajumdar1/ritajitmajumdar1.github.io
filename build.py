@@ -279,9 +279,8 @@ def build_profile(p) -> None:
         links = " · ".join(ext(l["url"], esc(l["label"])) for l in h.get("links", []))
         fig = ""
         if h.get("figure"):
-            cap = f'<figcaption>{esc(h["figure_caption"])}</figcaption>' if h.get("figure_caption") else ""
-            fig = (f'<figure class="hl-fig"><div class="hl-fig-img"><img src="assets/img/highlights/{esc(h["figure"])}" '
-                   f'alt="{esc(h.get("figure_caption", h["title"]))}" loading="lazy"></div>{cap}</figure>')
+            fig = (f'<div class="hl-fig"><img src="assets/img/highlights/{esc(h["figure"])}" '
+                   f'alt="Key result: {esc(h["title"])}" loading="lazy"></div>')
         cards.append(f"""
 <div class="hl-card">
   {fig}

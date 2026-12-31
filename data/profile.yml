@@ -1,50 +1,36 @@
 # Everything on the home page that is not a publication, talk or student.
 
 highlights:
-  # One card per paper: a key figure, 2-3 sentences on what it achieves, and links.
-  # figure: file in assets/img/highlights/ ; figure_caption: one short line under it.
+  # One card per paper: a key figure (file in assets/img/highlights/), then a short
+  # description of what the paper achieves (at most 3 lines on the card), then links.
   - tag: Quantum advantage
     title: Non-Abelian hadron dynamics on noisy quantum processors
     figure: hadron-dynamics.png
-    figure_caption: "Meson spreading on a 60-site lattice: quantum processor against tensor-network and Pauli-propagation simulations."
     text: >-
-      Real-time hadron dynamics in a (1+1)-dimensional SU(2) lattice gauge theory on a 60-site lattice, run on
-      a 156-qubit IBM processor with the Loop-String-Hadron encoding. The hardware shows confined meson
-      propagation and gives a breathing-mode frequency. The first, and to date only, entry from India on the
-      Quantum Advantage Tracker.
+      SU(2) hadron dynamics on 60 lattice sites of a 156-qubit IBM processor. The first, and to date only, entry from India on the Quantum Advantage Tracker.
     links:
       - {label: Paper, url: "https://arxiv.org/abs/2602.18080"}
       - {label: Tracker, url: "https://quantum-advantage-tracker.github.io/trackers/observable-estimations?instance=su2_hadron_dynamics_lsh_x_100_meson"}
   - tag: Optimization
-    title: Max-Cut QAOA on non-hardware-native graphs
-    figure: minla-qaoa-depth.png
-    figure_caption: Transpiled two-qubit depth on ibm_kingston, full graph against the MinLA band (6-regular graphs).
+    title: Surrogate Quantum Optimization (SQO) for Max-Cut
+    figure: sqo-maxcut-time.png
     text: >-
-      A Minimum Linear Arrangement ordering keeps the short-range interactions, so QAOA stays within a
-      prescribed two-qubit depth; classical recovery then gives near-optimal cuts on the original graph. Tested
-      on ibm_kingston on 120 graphs of 40–100 vertices. An IBM internship project, covered by Quantum Zeitgeist.
+      Surrogate circuits and classical recovery solve Max-Cut beyond the hardware graph: the proven optimum at 80 vertices in 45.9 s, 96× faster than CPLEX.
     links:
       - {label: Paper, url: "https://arxiv.org/abs/2611.18002"}
       - {label: Coverage, url: "https://quantumzeitgeist.com/ibm-cut-two-qubit-depth-quantum/"}
   - tag: Quantum simulation
     title: Krylov diagonalization of large many-body Hamiltonians
     figure: krylov-energies.png
-    figure_caption: Energy per site against Krylov dimension for the Heisenberg model on 56, 44 and 42 qubits (Nature Communications, Fig. 4).
     text: >-
-      Eigenenergies of many-body systems on 2D lattices of up to 56 sites. The processor builds a Krylov
-      subspace by Trotterized time evolution, and the Hamiltonian is diagonalized classically within it, with no
-      variational optimization. Published in Nature Communications.
+      Eigenenergies of 2D many-body Hamiltonians on up to 56 qubits by Krylov quantum diagonalization, with no variational optimization (Nature Communications).
     links:
       - {label: Paper, url: "https://www.nature.com/articles/s41467-025-59716-z"}
   - tag: Circuit cutting
     title: Low-overhead circuit cutting with operator backpropagation
     figure: obp-cutting.png
-    figure_caption: "19-qubit Hamiltonian simulation: expectation value against the ideal (red). Circuit executions: 1 uncut, 1536 cut, 156 cut + OBP."
     text: >-
-      Operator backpropagation absorbs the end of a circuit into the observable, so fewer cuts are needed.
-      This reduces circuit-cutting overhead 3× for VQE and 10× for Hamiltonian simulation, while keeping or
-      improving accuracy. An IBM internship project (Best Paper runner-up), in Quantum Information Processing;
-      tutorial at IEEE Quantum Week 2026.
+      Operator backpropagation shrinks circuits before cutting: 3× fewer circuit executions for VQE, 10× for Hamiltonian simulation, at equal or better accuracy.
     links:
       - {label: Paper, url: "https://link.springer.com/article/10.1007/s11128-026-05287-x"}
       - {label: arXiv, url: "https://arxiv.org/abs/2510.19467"}

@@ -131,10 +131,15 @@ document.querySelectorAll('details.edu-details').forEach(function (d) {
     var to = opening ? b.scrollHeight : 0;
     d.classList.toggle('is-opening', opening);
     b.style.overflow = 'hidden';
+    // Opening uses ease-in-out and a duration that grows with the height, so a tall
+    // panel does not shoot open; closing keeps the original quick ease-out.
+    var dist = Math.abs(to - from);
     anim = b.animate(
       [{ height: from + 'px', opacity: opening ? Math.min(from / (to || 1), 1) : 1 },
        { height: to + 'px', opacity: opening ? 1 : 0 }],
-      { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      opening
+        ? { duration: Math.min(700, Math.max(320, 200 + dist * 0.6)), easing: 'cubic-bezier(.45,0,.25,1)' }
+        : { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
     anim.onfinish = function () {
       anim = null; b.style.overflow = '';
       d.classList.remove('is-opening');

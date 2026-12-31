@@ -36,14 +36,32 @@ highlights:
     links:
       - {label: Paper, url: "https://link.springer.com/article/10.1007/s11128-026-05287-x"}
 
+# Career timeline, shown in the collapsed "Formal version" under "A little about me".
+positions:
+  - years: Jan 2023 – present
+    title: Research Scientist
+    detail: IBM Quantum
+  - years: Jan – Dec 2025
+    title: Visiting Faculty, Dept. of Computer Science & Engineering
+    detail: University of Calcutta
+  - years: Aug 2017 – Dec 2022
+    title: Visiting Faculty, Dept. of Computer Science & Engineering
+    detail: B. P. Poddar Institute of Management and Technology
+  - years: Jan – Jul 2017
+    title: Assistant Professor, Dept. of Computer Science & Engineering
+    detail: B. P. Poddar Institute of Management and Technology
+
 education:
-  - title: PhD · Computer Science · Indian Statistical Institute
+  - years: 2018 – 2022
+    title: PhD, Computer Science · Indian Statistical Institute
     lines:
-      - 2018 – 2022 · Degree awarded 2024 · Advisor Prof. Susmita Sur-Kolay
+      - Degree awarded 2024 · Advisor Prof. Susmita Sur-Kolay
+      - "Thesis: Efficient Reduction of Resources and Noise in Discrete Quantum Computing Circuits"
       - Fulbright-Nehru Doctoral Research Fellow (2021–2022), 8 months at IBM T. J. Watson Research Center, New York · Mentor Dr. Christopher J. Wood
-  - title: M.Tech · Computer Science and Engineering · University of Calcutta
+  - years: 2014 – 2016
+    title: M.Tech, Computer Science and Engineering · University of Calcutta
     lines:
-      - 2014 – 2016 · Gold Medalist, 1st Rank
+      - Gold Medalist, 1st Rank
 
 awards:
   - years: 2022–2025 · NERSC

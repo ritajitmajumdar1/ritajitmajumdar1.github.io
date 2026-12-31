@@ -181,6 +181,8 @@ body.quarto-dark .pub-badge-tracker { color: #14181d; }
 /* ---------- about, awards, press ---------- */
 .edu-details { margin-top: 1rem; }
 .edu-details summary { cursor: pointer; font-weight: 600; color: var(--accent); margin-bottom: .6rem; }
+.tl-head { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-light); margin: 1.1rem 0 .4rem; font-family: inherit; }
+.edu-body > .tl-head:first-child, .edu-body > p:first-child .tl-head { margin-top: .2rem; }
 .simple-list { list-style: none; padding: 0; margin: 0; }
 .simple-item { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
 .simple-item:first-child { border-top: 1px solid var(--rule); }

@@ -301,10 +301,14 @@ def build_profile(p) -> None:
 </a>""")
     write("teaching-cards.md", '<div class="tgrid">' + "".join(tcards) + "</div>")
 
-    edu = "".join(
-        f'<li class="simple-item"><div class="item-title">{esc(e["title"])}</div>'
-        f'<div class="item-meta">{"<br>".join(esc(l) for l in e["lines"])}</div></li>' for e in p["education"])
-    write("education.md", f'<ul class="simple-list">{edu}</ul>')
+    def tl_row(years, title, lines):
+        meta = "<br>".join(esc(l) for l in lines)
+        return (f'<div class="award-item"><div class="award-year">{esc(years)}</div>'
+                f'<div><div class="award-title">{esc(title)}</div><div class="award-org">{meta}</div></div></div>')
+    pos = "".join(tl_row(x["years"], x["title"], [x["detail"]]) for x in p["positions"])
+    edu = "".join(tl_row(e["years"], e["title"], e.get("lines", [])) for e in p["education"])
+    write("education.md", f'<h3 class="tl-head">Positions</h3><div class="simple-list">{pos}</div>'
+                          f'<h3 class="tl-head">Education</h3><div class="simple-list">{edu}</div>')
 
     aw = "".join(
         f'<div class="award-item"><div class="award-year">{esc(a["years"])}</div>'
